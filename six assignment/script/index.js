@@ -111,4 +111,61 @@ const addToCart = (plant) => {
         <button class="text-red-500 font-bold text-lg">❌</button>
     `;
 
-    
+                 // remove button //
+    item.querySelector("button").addEventListener("click", () => {
+        cartContainer.removeChild(item);
+        totalPrice -= plant.price;
+        updateTotal();
+    });
+
+    cartContainer.appendChild(item);
+    updateTotal();
+};
+
+const updateTotal = () => {
+    document.getElementById("cart-total").innerText = `Total: ৳${totalPrice}`;
+};
+
+
+
+
+
+                   // categories //
+
+const allCategory = () => {
+    fetch("https://openapi.programming-hero.com/api/categories")
+        .then(res => res.json())
+        .then(data => displayCategory(data.categories))
+}
+
+const displayCategory = (categories) => {
+    const catContainer = document.getElementById("category-container")
+    catContainer.innerHTML = ""
+
+    categories.forEach(cat => {
+        console.log(cat)
+
+        const div = document.createElement("div")
+        div.innerHTML = `
+
+            <button onclick="selectCategory(this, ${cat.id})" class=" text-sm text-left px-1 py-1 hover:bg-[#15803d] hover:text-white">
+                ${cat.category_name}
+            </button>
+        `
+
+        catContainer.append(div)
+    })
+}
+
+allCategory() 
+
+
+function selectCategory(button, id) {
+    document.querySelectorAll("#category-container button")
+        .forEach(btn => btn.classList.remove("bg-[#15803d]", "text-white"))
+
+    button.classList.add("bg-[#15803d]", "text-white")
+
+    loadCategoryPlants(id)
+}
+
