@@ -40,4 +40,75 @@ const displayPlants = (plants) => {
              </div>
         `
 
-        
+        // for modal
+        card.querySelector(".card-title").addEventListener("click", () => openPlantModal(plant));
+
+        // for cart
+        card.querySelector("button").addEventListener("click", () => addToCart(plant));
+
+
+        plantsContainer.append(card)
+    }
+}
+
+allPlants()
+
+
+
+                // modal //
+function openPlantModal(plant) {
+    const modalContent = document.getElementById("modal-content")
+    modalContent.innerHTML = `
+        <h2 class="text-2xl font-bold mb-3">${plant.name}</h2>
+        <img src="${plant.image}" alt="${plant.name}" class="w-full h-64 object-cover rounded-lg mb-3">
+        <p><strong>Category:</strong> ${plant.category}</p>
+        <p><strong>Price:</strong> ৳${plant.price}</p>
+        <p><strong>Description:</strong> ${plant.description}</p>
+    `
+
+    document.getElementById("plant-modal").classList.remove("hidden")
+}
+ 
+document.getElementById("close-modal").addEventListener("click", () => {
+    document.getElementById("plant-modal").classList.add("hidden")
+})
+ 
+document.getElementById("plant-modal").addEventListener("click", (e) => {
+    if (e.target.id === "plant-modal") {
+        document.getElementById("plant-modal").classList.add("hidden")
+    }
+})
+ 
+
+
+
+
+                // cart //
+
+let cart = [];
+let totalPrice = 0;
+
+const addToCart = (plant) => {
+
+    alert(`${plant.name} added to your cart !`)
+
+    const cartContainer = document.getElementById("cart-container");
+
+   
+    cart.push(plant);
+
+    totalPrice += plant.price;
+
+                // create cart //
+    const item = document.createElement("div");
+    item.classList.add("flex", "justify-between", "items-center", "bg-gray-100", "p-2", "mb-2", "rounded");
+
+    item.innerHTML = `
+        <div>
+            <p class="font-bold">${plant.name}</p>
+            <p class="text-sm text-gray-600">৳${plant.price}</p>
+        </div>
+        <button class="text-red-500 font-bold text-lg">❌</button>
+    `;
+
+    
